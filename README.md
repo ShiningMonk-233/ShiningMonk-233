@@ -2,7 +2,8 @@
   <img src="assets/hero.svg" width="860" alt="ShiningMonk: FPGAs, drones, motor control. Pixel art of someone in headphones coding at night beside an FPGA board and a hovering drone.">
 </p>
 
-I like the place where software meets hardware: commands parsed in Verilog on an FPGA, a ROS 2 workspace for a farm drone, and motor control in simulation.
+I like the place where software meets hardware: commands parsed in Verilog on an FPGA, a ROS 2 workspace for a farm drone. SLAM robots, rescue-drones, Swarms.
+
 
 ### `> RUN DEMO`
 
