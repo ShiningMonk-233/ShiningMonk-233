@@ -21,4 +21,12 @@ A session with [terminal_to_verilog](https://github.com/ShiningMonk-233/terminal
 <a href="https://github.com/ShiningMonk-233/pico_ws"><img src="assets/pico_ws.svg" width="860" alt="pico_ws: ROS 2 workspace for the e-Yantra Krishi Drone"></a>
 <a href="https://github.com/ShiningMonk-233/LAM-research-Challenge-2025"><img src="assets/lam_research.svg" width="860" alt="LAM Research Challenge 2025: DC traction motor simulation with PWM control and fault feedback"></a>
 
+### `> 2027 GOAL`
+
+<img src="assets/goal.svg" width="860" alt="Main quest for 2027: make 500 commits, about 10 a week">
+
+### `> DOMAINS TO EXPLORE`
+
+<img src="assets/explore.svg" width="860" alt="RL in Robotics: coming soon">
+
 <a href="https://github.com/ShiningMonk-233?tab=repositories"><img src="assets/footer.svg" width="860" alt="Continue? Insert coin to see all repositories"></a>

@@ -12,6 +12,8 @@ PROJECTS = [  # (file, title, tag, description)
     ("pico_ws", "PICO_WS", "ROS 2", "Workspace for the e-Yantra Krishi Drone"),
     ("lam_research", "LAM_RESEARCH_2025", "SIMULATION", "DC traction motor with PWM control and fault feedback"),
 ]
+GOAL_YEAR, GOAL = 2027, 500  # target commits
+EXPLORE = ["RL in Robotics"]  # domains to explore next
 BG, GREEN, SOFT, DIM, AMBER = "#07130b", "#4dff88", "#7fd69c", "#2f9e57", "#ffb84d"
 OFF = "#173d26"
 W = 860
@@ -21,6 +23,11 @@ FONT = {  # 5x7 pixel letters
     "I": "11111 00100 00100 00100 00100 00100 11111", "N": "10001 11001 10101 10101 10011 10001 10001",
     "G": "01111 10000 10000 10111 10001 10001 01111", "M": "10001 11011 10101 10101 10001 10001 10001",
     "O": "01110 10001 10001 10001 10001 10001 01110", "K": "10001 10010 10100 11000 10100 10010 10001",
+    "0": "01110 10001 10011 10101 11001 10001 01110", "1": "00100 01100 00100 00100 00100 00100 01110",
+    "2": "01110 10001 00001 00110 01000 10000 11111", "3": "11110 00001 00001 01110 00001 00001 11110",
+    "4": "00010 00110 01010 10010 11111 00010 00010", "5": "11111 10000 11110 00001 00001 10001 01110",
+    "6": "01110 10000 10000 11110 10001 10001 01110", "7": "11111 00001 00010 00100 01000 01000 01000",
+    "8": "01110 10001 10001 01110 10001 10001 01110", "9": "01110 10001 10001 01111 00001 00001 01110",
 }
 COLORS = {"g": GREEN, "d": DIM, "a": AMBER, "w": "#e8fff0", "k": "#020604", "b": "#5aa9ff", "y": "#ffe07a"}
 ICONS = {  # 12x12 pixel art, one letter per colour
@@ -212,6 +219,26 @@ def card(n, title, tag, desc):
                 + text(W - 28, 43, f"[{tag}]", "amber end") + text(72, 74, desc, "soft"))
 
 
+def goal():
+    size, digits = 12, str(GOAL)
+    art = [rect(40 + (i * 6 + c) * size, 34 + r * size, size, size, AMBER, 'shape-rendering="crispEdges"')
+           for i, ch in enumerate(digits) for r, row in enumerate(FONT[ch].split()) for c, bit in enumerate(row) if bit == "1"]
+    x = 40 + len(digits) * 6 * size + 32
+    return page(152, f"{GOAL_YEAR} goal: {GOAL} commits", "".join(art) + text(x, 56, f"MAIN QUEST {GOAL_YEAR}", "dim")
+                + text(x, 88, f"Make {GOAL} commits", "bold") + text(x, 118, f"About {round(GOAL / 52)} a week, all year", "soft"))
+
+
+def explore():
+    out = []
+    for i, name in enumerate(EXPLORE):
+        y = 52 + i * 44
+        out += [rect(30, y - 11, 20, 14, AMBER), rect(34, y - 19, 3, 8, AMBER), rect(43, y - 19, 3, 8, AMBER),
+                rect(34, y - 21, 12, 3, AMBER), rect(38, y - 7, 4, 6, BG),  # padlock
+                text(72, y, name, "bold"), text(W - 46, y, "COMING SOON", "amber end"),
+                rect(W - 38, y - 15, 10, 18, AMBER, 'class="blink"')]
+    return page(46 + len(EXPLORE) * 44, "Coming soon: " + ", ".join(EXPLORE), "".join(out))
+
+
 def footer():
     css = ["@keyframes tick{0%{opacity:1}10%,100%{opacity:0}} .n{opacity:0;animation:tick 10s steps(1) infinite}"]
     digits = "".join(text(484, 48, str(9 - i), "amber bold n" + (" first" if i == 0 else ""), f'style="animation-delay:{i}s"') for i in range(10))
@@ -224,6 +251,8 @@ OUT.mkdir(exist_ok=True)
 (OUT / "hero.svg").write_text(hero())
 (OUT / "uart.svg").write_text(uart_demo())
 (OUT / "tools.svg").write_text(tools())
+(OUT / "goal.svg").write_text(goal())
+(OUT / "explore.svg").write_text(explore())
 (OUT / "footer.svg").write_text(footer())
 for n, (file, *rest) in enumerate(PROJECTS, 1):
     (OUT / f"{file}.svg").write_text(card(n, *rest))
