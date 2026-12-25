@@ -5,12 +5,12 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent / "assets"
 NAME = "SHININGMONK"
-TAGLINE = "FPGAS. DRONES. MOTOR CONTROL."
+TAGLINE = "FPGAS. DRONES. CHESS ROBOTS."
 TOOLS = ["Verilog", "FPGA", "UART", "Linux", "C", "C++", "Python", "ROS 2"]
 PROJECTS = [  # (file, title, tag, description)
     ("terminal_to_verilog", "TERMINAL_TO_VERILOG", "VERILOG", "Type in a serial terminal, an FPGA parses it and replies"),
     ("pico_ws", "PICO_WS", "ROS 2", "Workspace for the e-Yantra Krishi Drone"),
-    ("lam_research", "LAM_RESEARCH_2025", "SIMULATION", "DC traction motor with PWM control and fault feedback"),
+    ("robo_gambit", "ROBO_GAMBIT", "C++ / PYTHON", "Team chess engine and board vision for a robotics contest"),
 ]
 GOAL_YEAR, GOAL = 2027, 500  # target commits
 EXPLORE = ["RL in Robotics"]  # domains to explore next
