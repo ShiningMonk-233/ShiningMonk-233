@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 108" width="860" height="108" role="img">
+<title>Continue? Insert coin</title>
+<style>
+text{font-family:ui-monospace,Menlo,Consolas,"DejaVu Sans Mono",monospace;font-size:20px;fill:#4dff88;white-space:pre}
+.dim{fill:#2f9e57} .soft{fill:#7fd69c} .amber{fill:#ffb84d} .bold{font-weight:bold} .mid{text-anchor:middle} .end{text-anchor:end}
+@keyframes blink{50%{opacity:0}}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes tick{0%{opacity:1}10%,100%{opacity:0}} .n{opacity:0;animation:tick 10s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.first{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".28"/></pattern>
+<clipPath id="frame"><rect x="2" y="2" width="856" height="104" rx="12"/></clipPath></defs>
+<g clip-path="url(#frame)"><rect x="0" y="0" width="860" height="108" fill="#07130b" />
+<text x="410" y="48" class="bold mid" >CONTINUE?</text><text x="484" y="48" class="amber bold n first" style="animation-delay:0s">9</text><text x="484" y="48" class="amber bold n" style="animation-delay:1s">8</text><text x="484" y="48" class="amber bold n" style="animation-delay:2s">7</text><text x="484" y="48" class="amber bold n" style="animation-delay:3s">6</text><text x="484" y="48" class="amber bold n" style="animation-delay:4s">5</text><text x="484" y="48" class="amber bold n" style="animation-delay:5s">4</text><text x="484" y="48" class="amber bold n" style="animation-delay:6s">3</text><text x="484" y="48" class="amber bold n" style="animation-delay:7s">2</text><text x="484" y="48" class="amber bold n" style="animation-delay:8s">1</text><text x="484" y="48" class="amber bold n" style="animation-delay:9s">0</text><text x="430" y="82" class="amber mid blink" >INSERT COIN</text>
+<rect x="0" y="0" width="860" height="108" fill="url(#scan)" /></g>
+<rect x="2" y="2" width="856" height="104" rx="12" fill="none" stroke="#2f9e57" stroke-width="2"/>
+</svg>
