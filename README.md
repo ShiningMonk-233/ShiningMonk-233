@@ -23,7 +23,7 @@ A session with [terminal_to_verilog](https://github.com/ShiningMonk-233/terminal
 
 ### `> 2027 GOAL`
 
-<img src="assets/goal.svg" width="860" alt="Main quest for 2027: 500 commits. Shows how many are left and my all-time total.">
+<img src="assets/goal.svg" width="860" alt="Main quest for 2027: 500 contributions. Shows how many are left and my all-time total.">
 
 ### `> DOMAINS TO EXPLORE`
 

@@ -1,4 +1,4 @@
-name: Update commit goal
+name: Update contribution goal
 
 on:
   schedule:
@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Count commits and redraw
+      - name: Count contributions and redraw
         env:
-          # Optional STATS_TOKEN secret: a personal token, to count private repos too
+          # STATS_TOKEN secret: my personal token, needed to count private contributions
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
         run: |
           python3 update_stats.py
@@ -31,5 +31,5 @@ jobs:
           # The bot is the author, so these commits do not count towards the goal
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Update commit count"
+          git commit -m "Update contribution count"
           git push

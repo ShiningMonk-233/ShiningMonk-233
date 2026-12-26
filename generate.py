@@ -13,7 +13,7 @@ PROJECTS = [  # (file, title, tag, description)
     ("pico_ws", "PICO_WS", "ROS 2", "Workspace for the e-Yantra Krishi Drone"),
     ("robo_gambit", "ROBO_GAMBIT", "C++ / PYTHON", "Team chess engine and board vision for a robotics contest"),
 ]
-GOAL = 500  # target commits
+GOAL = 500  # target contributions
 STATS = json.loads((OUT.parent / "stats.json").read_text())  # written by update_stats.py
 EXPLORE = ["RL in Robotics"]  # domains to explore next
 BG, GREEN, SOFT, DIM, AMBER = "#07130b", "#4dff88", "#7fd69c", "#2f9e57", "#ffb84d"
@@ -222,20 +222,20 @@ def card(n, title, tag, desc):
 
 
 def goal():
-    """Big number counts down to 0 as commits land."""
+    """Big number counts down to 0 as contributions land."""
     year, done, total = STATS["goal_year"], STATS["year"], STATS["total"]
     left = max(GOAL - done, 0)
     size, digits = 12, str(left)
     art = [rect(40 + (i * 6 + c) * size, 34 + r * size, size, size, AMBER, 'shape-rendering="crispEdges"')
            for i, ch in enumerate(digits) for r, row in enumerate(FONT[ch].split()) for c, bit in enumerate(row) if bit == "1"]
     x = 40 + len(str(GOAL)) * 6 * size + 32
-    status = "commits to go" if left else "QUEST COMPLETE"
+    status = "contributions to go" if left else "QUEST COMPLETE"
     cells, lit = 25, min(done * 25 // GOAL, 25)  # progress bar
     bar = [rect(40 + i * 31.4, 144, 26, 16, GREEN if i < lit else OFF) for i in range(cells)]
-    return page(184, f"{year} goal: {done} of {GOAL} commits done, {left} to go. {total} commits in total.",
+    return page(184, f"{year} goal: {done} of {GOAL} contributions done, {left} to go. {total} contributions in total.",
                 "".join(art) + text(x, 56, f"MAIN QUEST {year}", "dim") + text(x, 88, status, "bold")
                 + text(x, 118, f"{done} / {GOAL} done", "soft")
-                + text(W - 40, 56, "ALL-TIME", "dim end") + text(W - 40, 88, f"{total} commits", "amber bold end") + "".join(bar))
+                + text(W - 40, 56, "ALL-TIME", "dim end") + text(W - 40, 88, f"{total} contributions", "amber bold end") + "".join(bar))
 
 
 def explore():
